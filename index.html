@@ -399,7 +399,7 @@ const T={"fr": {"nav_home": "Accueil", "nav_about": "Parcours", "nav_projects": 
 const P=[
  {id:4,name:'La Ruche',tools:['Revit','BIM collaboratif'],tags:['t_college','t_coord'],img:[['ruche-1','cap_render'],['ruche-2','cap_entrance'],['ruche-3','cap_court'],['ruche-4','cap_canteen']]},
  {id:3,name:'AquaParte',tools:['Revit','IA','Photoshop'],tags:['t_facade','t_param'],img:[['aqua-1','cap_render'],['aqua-2','cap_facade'],['aqua-3','cap_facades_ns'],['aqua-4','cap_drawing']]},
- {id:6,name:'1001 Saveurs',tools:['Rhinoceros','Revit','IA','Photoshop'],tags:['t_library','t_organic'],img:[['saveurs-1','cap_front'],['saveurs-2','cap_aerial'],['saveurs-3','cap_terrace'],['saveurs-4','cap_elev'],['saveurs-5','cap_axo']]},
+ {id:6,name:'1001 Saveurs',tools:['Rhinoceros','Revit','IA','Photoshop'],tags:['t_library','t_organic'],img:[['saveurs-0','cap_front'],['saveurs-2','cap_aerial'],['saveurs-3','cap_terrace'],['saveurs-4','cap_elev'],['saveurs-5','cap_axo']]},
  {id:5,name:'Folie J5',tools:['Rhinoceros'],tags:['t_rehab','t_struct'],img:[['folie-1','cap_axo_r'],['folie-2','cap_axo_r'],['folie-3','cap_cutAA'],['folie-4','cap_cutBB'],['folie-5','cap_sketch']]},
  {id:2,name:'Libarthé',tools:['Rhinoceros','Photoshop'],tags:['t_archi'],extra:['PMR'],img:[['libarthe-1','cap_render'],['libarthe-2','cap_plan'],['libarthe-3','cap_elev'],['libarthe-4','cap_isketch']]},
  {id:1,name:'TransitHub Bench',tools:['SketchUp','Photoshop'],tags:['t_urban','t_design'],img:[['transit-1','cap_render'],['transit-2','cap_street'],['transit-3','cap_elev']]},
@@ -431,8 +431,9 @@ const item=(yr,k,n,open)=>`<details${open?' open':''}><summary><span class="yr">
  <ul>${Array.from({length:n},(_,j)=>`<li>${t(k+'_m'+(j+1))}</li>`).join('')}</ul></details>`;
 let cur=-1,ci=0,hi=0;
 function render(){
- document.getElementById('htrack').innerHTML=P.map((p,i)=>`<button type="button" class="hs${i===hi?' on':''}" data-p="${i}" aria-label="${p.name}"><img src="${src(p.img[0][0])}" alt="${p.name}"><span class="cap"><em>${t('p'+p.id+'_cat')}</em><b>${p.name}</b><i>${t('view_project')} →</i></span></button>`).join('');
- document.getElementById('hdots').innerHTML=P.map((p,i)=>`<button type="button" data-hd="${i}" aria-label="${p.name}" aria-current="${i===hi}"></button>`).join('');
+ const HO=[P.findIndex(p=>p.id===6),...P.map((p,i)=>i).filter(i=>P[i].id!==6)];
+ document.getElementById('htrack').innerHTML=HO.map((i,k)=>{const p=P[i];return `<button type="button" class="hs${k===hi?' on':''}" data-p="${i}" aria-label="${p.name}"><img src="${src(p.img[0][0])}" alt="${p.name}"><span class="cap"><em>${t('p'+p.id+'_cat')}</em><b>${p.name}</b><i>${t('view_project')} →</i></span></button>`}).join('');
+ document.getElementById('hdots').innerHTML=HO.map((i,k)=>`<button type="button" data-hd="${k}" aria-label="${P[i].name}" aria-current="${k===hi}"></button>`).join('');
  const ht=document.getElementById('htrack');ht.scrollLeft=hi*ht.clientWidth;
  document.getElementById('plist').innerHTML=P.map((p,i)=>`
  <button type="button" class="card ${['w','t','w','t','w','w','w','t','w','w',''][i]||''}" data-p="${i}">
