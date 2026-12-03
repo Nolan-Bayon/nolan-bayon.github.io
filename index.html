@@ -186,7 +186,8 @@ h4{font:600 14px Inter,sans-serif;color:var(--acc);margin:0 0 12px}
 .keys li{background:var(--bg);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .keys b{font:700 16px Archivo,sans-serif}
 .keys span{font-size:14px;color:var(--mute)}
-#quals{margin:0 0 32px}
+.chips{list-style:none;margin:0 0 32px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--bg);border:1px solid var(--line);padding:8px 14px;font:600 15px Inter,sans-serif}
 @media(max-width:600px){.keys{grid-template-columns:minmax(0,1fr)}}
 .sknote{margin:16px 0 0;font-size:14px;color:var(--mute)}
 .acc .gh{font:600 14px Inter,sans-serif;color:var(--acc);margin:28px 0 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
@@ -337,7 +338,7 @@ dialog::backdrop{background:#0b0c0f}
     <h4 data-t="key_title">Compétences clés</h4>
     <ul class="keys" id="keys"></ul>
     <h4 data-t="qual_title">Qualités</h4>
-    <div class="qual" id="quals"></div>
+    <ul class="chips" id="quals"></ul>
     <h4 data-t="lang_title">Langues</h4>
     <ul class="keys langs" id="langs"></ul>
    </div>
@@ -449,9 +450,9 @@ const E=[
 const D=[
  {k:'d4',img:'cesi-bim'},{k:'d3',img:'itecom-design'},{k:'d2',img:'bachelor-architecture'},{k:'d1',img:'baccalaureat'}
 ];
-const SKS=[['Revit','k1',4,2],['AutoCAD','k5',2,3],['Rhinoceros','k3',2,3],['SketchUp','k4',2,3],['Navisworks','k2',2,1],['ReCap · TruView','k9',1,2],['Autodesk Construction Cloud','k10',1,2],['Suite Microsoft','k6',2,2],['Adobe','k11',1,2],['V-Ray','k12',1,1],['Dynamo','k7',1,1]];
+const SKS=[['Revit','k1',4,3],['AutoCAD','k5',2,2],['Rhinoceros','k3',2,3],['SketchUp','k4',2,3],['Navisworks','k2',2,1],['ReCap · TruView','k9',1,2],['Autodesk Construction Cloud','k10',1,2],['Suite Microsoft','k6',2,2],['Adobe','k11',1,2],['V-Ray','k12',1,1],['Dynamo','k7',1,1]];
 const SKV=[['v0',3],['v5',2],['v6',2],['v4',2],['v2',2],['v1',2],['v3',1]];
-const KEYS=[['key1','Revit'],['key2','AutoCAD'],['key3','Rhinoceros, SketchUp'],['key4','Navisworks'],['key5','ReCap, Leica'],['key6',''],['key7','IA'],['key8','']];
+const KEYS=[['key1','Revit'],['key2','AutoCAD'],['key3','Rhinoceros, SketchUp'],['key4','Navisworks'],['key5','ReCap, Leica'],['key7','IA']];
 let skTab='soft';
 const EDU=[{k:'edu1',n:3},{k:'edu2',n:2},{k:'edu3',n:2}];
 const slug=p=>'projet-'+p.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
@@ -477,11 +478,11 @@ function render(){
  document.getElementById('pn-exp').innerHTML=E.map((e,i)=>item(e.k==='exp0'?t('exp0_yr'):e.yr,e.k,e.n,false)).join('');
  document.getElementById('pn-edu').innerHTML=EDU.map((e,i)=>item(t(e.k+'_yr'),e.k,e.n,false)).join('');
  const lvl=n=>`<span class="lvl" title="${t('lv'+n)}"><i class="${n>0?'on':''}"></i><i class="${n>1?'on':''}"></i><i class="${n>2?'on':''}"></i><em>${t('lv'+n)}</em></span>`;
- document.getElementById('pn-sk').innerHTML=`<div class="sub" role="tablist"><button type="button" role="tab" data-sk="soft" aria-selected="${skTab==='soft'}">${t('g_soft')}</button><button type="button" role="tab" data-sk="know" aria-selected="${skTab==='know'}">${t('g_know')}</button></div><p class="sknote">${t('sk_note')}</p>`+
-  (skTab==='soft'?SKS.map(([n,k,c,l])=>item(`${n}${lvl(l)}`,k,c,false)).join(''):SKV.map(([k,c])=>item(t(k+'_yr'),k,c,false)).join(''));
+ document.getElementById('pn-sk').innerHTML=`<div class="sub" role="tablist"><button type="button" role="tab" data-sk="soft" aria-selected="${skTab==='soft'}">${t('g_soft')}</button><button type="button" role="tab" data-sk="know" aria-selected="${skTab==='know'}">${t('g_know')}</button><button type="button" role="tab" data-sk="qual" aria-selected="${skTab==='qual'}">${t('g_qual')}</button></div>${skTab!=='qual'?`<p class="sknote">${t('sk_note')}</p>`:''}`+
+  (skTab==='soft'?SKS.map(([n,k,c,l])=>item(`${n}${lvl(l)}`,k,c,false)).join(''):skTab==='know'?SKV.map(([k,c])=>item(t(k+'_yr'),k,c,false)).join(''):`<div class="qual">${[1,2,3,4,5,6].map(i=>`<div><b>${t('q'+i+'_t')}</b><p>${t('q'+i+'_d')}</p></div>`).join('')}</div>`);
  document.getElementById('keys').innerHTML=KEYS.map(([k,tool])=>`<li><b>${t(k)}</b>${tool?`<span>${tool==='IA'&&lang==='en'?'AI':tool}</span>`:''}</li>`).join('');
  document.getElementById('langs').innerHTML=[1,2].map(i=>`<li><b>${t('lang'+i)}</b><span>${t('lang'+i+'_d')}</span></li>`).join('');
- document.getElementById('quals').innerHTML=[1,2,3,4,5,6].map(i=>`<div><b>${t('q'+i+'_t')}</b><p>${t('q'+i+'_d')}</p></div>`).join('');
+ document.getElementById('quals').innerHTML=[1,2,3,4,5,6].map(i=>`<li>${t('q'+i+'_t')}</li>`).join('');
  document.getElementById('dlist').innerHTML=D.map((d,i)=>`
  <article class="dc"><button type="button" data-d="${i}" aria-label="${t('see_doc')} : ${t(d.k+'_title')}"><img src="${src(d.img)}" alt=""></button>
  <div><p class="o">${t(d.k+'_org')}</p><h3>${t(d.k+'_title')}</h3><p>${t(d.k+'_date')}</p></div></article>`).join('');
