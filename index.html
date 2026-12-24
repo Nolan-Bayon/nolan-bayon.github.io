@@ -517,7 +517,7 @@ const item=(yr,k,n,open)=>`<details${open?' open':''}><summary><span class="yr">
  <ul>${Array.from({length:n},(_,j)=>`<li>${t(k+'_m'+(j+1))}</li>`).join('')}</ul></details>`;
 let cur=-1,ci=0,hi=0;
 function render(){
- const HO=[P.findIndex(p=>p.id===6),...P.map((p,i)=>i).filter(i=>P[i].id!==6)];
+ const HO=HV.map(id=>P.findIndex(p=>p.id===id));
  document.getElementById('htrack').innerHTML=HO.map((i,k)=>{const p=P[i];return `<button type="button" class="hs${k===hi?' on':''}" data-p="${i}" aria-label="${p.name}">${p.vid&&HV.includes(p.id)?`<video src="${vsrc(p.vid)}" poster="images/m/${p.vid}-v.jpg" muted playsinline preload="none" aria-label="${p.name}"></video>`:`<img ${ss(p.img[0][0],'100vw')}${k?lz:''} alt="${p.name}">`}<span class="cap"><em>${t('p'+p.id+'_cat')}</em><b>${p.name}</b><i>${t('view_project')} →</i></span></button>`}).join('');
  document.getElementById('hdots').innerHTML=HO.map((i,k)=>`<button type="button" data-hd="${k}" aria-label="${P[i].name}" aria-current="${k===hi}"></button>`).join('');
  const ht=document.getElementById('htrack');ht.scrollLeft=hi*ht.clientWidth;
@@ -637,7 +637,7 @@ document.addEventListener('click',ev=>{
  const n=()=>tr.children.length;const warm=v=>{if(v&&v.readyState===0&&v.preload!=='auto'){v.preload='auto';v.load()}};
  const mark=()=>{tr.querySelectorAll('.hs').forEach((x,j)=>{x.classList.toggle('on',j===hi);const v=x.querySelector('video');if(v){if(j===hi&&!rm&&vis){warm(v);if(!ready)return;if(v.currentTime>0.1&&(v.ended||v.paused))v.currentTime=0;v.play().catch(()=>{})}else{v.pause()}}});const nx=tr.children[(hi+1)%n()];if(nx){const ni=nx.querySelector('img');if(ni&&ni.loading==='lazy')ni.loading='eager';if(vis&&ready)warm(nx.querySelector('video'))}$('hdots').querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-current',j===hi))};
  const bar=()=>{hb.classList.remove('run');hb.style.width='';void hb.offsetWidth;const v=tr.children[hi]&&tr.children[hi].querySelector('video');if(v)return;if(!rm&&!hov)hb.classList.add('run')};
- const go=(i,sm=true)=>{hi=(i+P.length)%P.length;tr.scrollTo({left:hi*tr.clientWidth,behavior:sm&&!rm?'smooth':'auto'});mark();bar()};
+ const go=(i,sm=true)=>{const m=tr.children.length;hi=(i+m)%m;tr.scrollTo({left:hi*tr.clientWidth,behavior:sm&&!rm?'smooth':'auto'});mark();bar()};
  const start=()=>{clearInterval(tm);if(rm)return;tm=setInterval(()=>{const v=tr.children[hi]&&tr.children[hi].querySelector('video');if(!hov&&document.visibilityState==='visible'&&!pd.open&&!(v&&!v.paused&&!v.ended))go(hi+1)},5500);bar()};
  tr.addEventListener('ended',e=>{if(!hov&&!pd.open){go(hi+1);start()}else{e.target.currentTime=0;e.target.play().catch(()=>{})}},true);
  pd.addEventListener('close',()=>mark());
